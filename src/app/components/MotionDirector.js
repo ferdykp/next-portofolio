@@ -56,7 +56,6 @@ export default function MotionDirector() {
           };
 
           reveal(".work-heading", { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55 }, ".work-section");
-          reveal(".work-preview", { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0 0)", duration: 0.9, ease: "power3.inOut", clearProps: "clipPath" }, ".work-preview");
           reveal(".work-row", { x: -18, opacity: 0 }, { x: 0, opacity: 1, duration: 0.48, ease: "power2.out" }, ".work-list", 0.035);
           reveal(".about-content h2", { clipPath: "inset(0 0 100% 0)", y: 20 }, { clipPath: "inset(0 0 0 0)", y: 0, duration: 0.8, ease: "power3.out", clearProps: "all" }, ".about-section");
           reveal(".about-copy, .about-education", { x: 16, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: "power2.out" }, ".about-bottom", 0.09);
