@@ -16,13 +16,23 @@ export const projects = [
     description:
       "A personal finance platform for tracking income, expenses, transfers, and wallet balances, with PWA access, dashboards, and WhatsApp transaction capture.",
     role: "Full-Stack Software Engineer",
-    stack: ["Vue.js", "Laravel", "Tailwind CSS", "MySQL", "PWA", "Groq AI", "Evolution API", "Docker"],
+    stack: [
+      "Vue.js",
+      "Laravel",
+      "Tailwind CSS",
+      "MySQL",
+      "PWA",
+      "Groq AI",
+      "Evolution API",
+      "Docker",
+    ],
     images: [
       "/assets/portofolio/ledger/2.png",
       "/assets/portofolio/ledger/1.png",
       "/assets/portofolio/ledger/3.png",
       "/assets/portofolio/ledger/4.png",
       "/assets/portofolio/ledger/5.png",
+      "/assets/portofolio/ledger/6.png",
     ],
     alt: "Ledger personal finance dashboard and mobile interface",
     lead: true,
@@ -34,9 +44,11 @@ export const projects = [
     title: "Warehouse & Spare Parts | Nuctech",
     category: "Warehouse operations",
     group: "Operations & infrastructure",
-    description: "A multi-branch warehouse and spare part management system for operational teams.",
+    description:
+      "A multi-branch warehouse and spare part management system for operational teams.",
     role: "Software Engineer, Full-Stack / DevOps",
-    scope: "Built for multi-branch operations and deployed across 9 cities in Indonesia.",
+    scope:
+      "Built for multi-branch operations and deployed across 9 cities in Indonesia.",
     stack: ["Laravel", "Tailwind CSS", "JavaScript"],
     images: [],
     alt: "",
@@ -53,7 +65,14 @@ export const projects = [
     description:
       "A multi-tenant POS product with checkout, QRIS payments, shift audits, business reports, wallet workflows, and AI-assisted insights.",
     role: "Full-Stack SaaS Web Engineer",
-    stack: ["Laravel 11", "Tailwind CSS", "Gemini AI", "Midtrans", "MySQL", "Alpine.js"],
+    stack: [
+      "Laravel 11",
+      "Tailwind CSS",
+      "Gemini AI",
+      "Midtrans",
+      "MySQL",
+      "Alpine.js",
+    ],
     images: [
       "/assets/portofolio/growpos/1.png",
       "/assets/portofolio/growpos/2.png",
@@ -74,8 +93,17 @@ export const projects = [
     description:
       "A Laravel CMS and Next.js publishing website for clinical articles, media, professional content, and public-facing editorial pages.",
     role: "Full-Stack Web Developer",
-    stack: ["Laravel", "Next.js", "Tailwind CSS", "Alpine.js", "MySQL", "REST API"],
-    images: [1, 2, 3, 4, 5, 6].map((number) => `/assets/portofolio/veterinary/${number}.png`),
+    stack: [
+      "Laravel",
+      "Next.js",
+      "Tailwind CSS",
+      "Alpine.js",
+      "MySQL",
+      "REST API",
+    ],
+    images: [1, 2, 3, 4, 5, 6].map(
+      (number) => `/assets/portofolio/veterinary/${number}.png`,
+    ),
     alt: "Veterinary publishing platform screenshot",
   },
   {
@@ -88,8 +116,17 @@ export const projects = [
     description:
       "An internal expense platform with multi-level approvals, digital signatures, document processing, and PDF and Excel reporting.",
     role: "Full-Stack Web Engineer",
-    stack: ["Laravel 11", "Tailwind CSS", "AJAX", "FPDI", "Ghostscript", "MySQL"],
-    images: [1, 2].map((number) => `/assets/portofolio/reimbursement/${number}.png`),
+    stack: [
+      "Laravel 11",
+      "Tailwind CSS",
+      "AJAX",
+      "FPDI",
+      "Ghostscript",
+      "MySQL",
+    ],
+    images: [1, 2].map(
+      (number) => `/assets/portofolio/reimbursement/${number}.png`,
+    ),
     alt: "Expense and reimbursement system screenshot",
   },
   {
@@ -103,7 +140,9 @@ export const projects = [
       "A Linux home server with Python monitoring, PM2 process management, system telemetry, and Telegram alerts.",
     role: "DevOps & Automation",
     stack: ["Ubuntu Server", "Python", "PM2", "Telegram API", "Bash", "Linux"],
-    images: ["bot-tele.jpeg", "terminal.png"].map((file) => `/assets/portofolio/homeserver/${file}`),
+    images: ["bot-tele.jpeg", "terminal.png"].map(
+      (file) => `/assets/portofolio/homeserver/${file}`,
+    ),
     alt: "Home server monitoring and Telegram alert screenshot",
   },
   {
@@ -117,7 +156,9 @@ export const projects = [
       "An IoT street-light system using Arduino, LoRa, power monitoring, and a centralized web dashboard.",
     role: "IoT & Web Developer",
     stack: ["Arduino", "LoRa", "PHP", "JavaScript", "HTTP POST"],
-    images: ["tsa.jpeg", "tsa1.jpeg", "tsa2.jpeg"].map((file) => `/assets/portofolio/tsa/${file}`),
+    images: ["tsa.jpeg", "tsa1.jpeg", "tsa2.jpeg"].map(
+      (file) => `/assets/portofolio/tsa/${file}`,
+    ),
     alt: "Smart street light IoT project photograph",
   },
   {
@@ -131,7 +172,9 @@ export const projects = [
       "A connected motorcycle security system with motion sensing, Android remote control, and live GPS tracking.",
     role: "IoT & Mobile Developer",
     stack: ["NodeMCU", "C++", "Android", "GPS API", "PHP"],
-    images: ["pkm.jpeg", "pkm1.jpeg", "pkm2.jpeg"].map((file) => `/assets/portofolio/pkm/${file}`),
+    images: ["pkm.jpeg", "pkm1.jpeg", "pkm2.jpeg"].map(
+      (file) => `/assets/portofolio/pkm/${file}`,
+    ),
     alt: "Motorcycle security and GPS project photograph",
   },
   {
@@ -145,7 +188,9 @@ export const projects = [
       "A cold-chain monitoring concept for milk distribution with connected sensors, GPS tracking, and web-based operational visibility.",
     role: "IoT Logistics Solution",
     stack: ["Vue.js", "Node.js", "Advantech", "GPS", "Modbus"],
-    images: ["advan1.png", "Picture1.jpg", "Picture4.jpg", "Picture3.jpg"].map((file) => `/assets/portofolio/advantech/${file}`),
+    images: ["advan1.png", "Picture1.jpg", "Picture4.jpg", "Picture3.jpg"].map(
+      (file) => `/assets/portofolio/advantech/${file}`,
+    ),
     alt: "Smart dairy delivery monitoring interface",
   },
   {
@@ -159,7 +204,17 @@ export const projects = [
       "Computer-vision research for UAV-based river victim detection using HOG features, Linear SVM, and non-maximum suppression.",
     role: "AI & Computer Vision Researcher",
     stack: ["Python", "HOG", "Linear SVM", "OpenCV", "Scikit-Learn"],
-    images: ["1.png", "2.png", "3.png", "4.png", "5.png", "6.png", "ta1.jpeg", "ta2.jpg", "ta3.jpeg"].map((file) => `/assets/portofolio/ta/${file}`),
+    images: [
+      "1.png",
+      "2.png",
+      "3.png",
+      "4.png",
+      "5.png",
+      "6.png",
+      "ta1.jpeg",
+      "ta2.jpg",
+      "ta3.jpeg",
+    ].map((file) => `/assets/portofolio/ta/${file}`),
     alt: "River victim detection computer vision research screenshot",
   },
   {
@@ -173,7 +228,9 @@ export const projects = [
       "A rescue monitoring platform combining drone imagery, YOLOv5 detection, EXIF geolocation, maps, and a Flask back end.",
     role: "Full-Stack Web & AI Integrator",
     stack: ["Python", "Flask", "YOLOv5", "Leaflet", "EXIF", "OpenCV"],
-    images: ["sarteam1.png", "sarteam2.png", "1.png", "2.png", "3.png"].map((file) => `/assets/portofolio/sarteam/${file}`),
+    images: ["sarteam1.png", "sarteam2.png", "1.png", "2.png", "3.png"].map(
+      (file) => `/assets/portofolio/sarteam/${file}`,
+    ),
     alt: "BASARNAS rescue monitoring project screenshot",
   },
   {
@@ -187,7 +244,9 @@ export const projects = [
       "A laboratory monitoring system using ESP32-CAM, PIR sensing, image transmission, and a web activity dashboard.",
     role: "IoT & Embedded System Engineer",
     stack: ["ESP32-CAM", "PIR Sensor", "C++", "EasyEDA", "Web Dashboard"],
-    images: ["penlok1.png", "penlok2.jpeg", "penlok3.jpeg"].map((file) => `/assets/portofolio/penlok/${file}`),
+    images: ["penlok1.png", "penlok2.jpeg", "penlok3.jpeg"].map(
+      (file) => `/assets/portofolio/penlok/${file}`,
+    ),
     alt: "Lab presence detection dashboard and device",
   },
   {
@@ -202,7 +261,16 @@ export const projects = [
     role: "Software Engineer",
     scope:
       "Integrated a face recognition model and camera on a Lichee Pi 4A, with a companion dashboard for attendance records and employee management.",
-    stack: ["Lichee Pi 4A", "Runcam", "Face Recognition", "Quasar", "Vue.js", "Node.js", "Express.js", "Yocto / Poky"],
+    stack: [
+      "Lichee Pi 4A",
+      "Runcam",
+      "Face Recognition",
+      "Quasar",
+      "Vue.js",
+      "Node.js",
+      "Express.js",
+      "Yocto / Poky",
+    ],
     images: [],
     alt: "",
     repository: "https://github.com/ferdykp/absence-project",
@@ -225,7 +293,16 @@ export const experience = [
       "Maintained FS6000 equipment and backed up operator and industrial PCs with Symantec Ghost.",
       "Automated Excel report data conversion with Python and resolved inter-server and Modbus issues using Modscan.",
     ],
-    tools: ["Laravel", "Tailwind CSS", "Ubuntu Server", "Nginx", "Docker", "Cloudflare Zero Trust", "Python", "Modbus TCP/IP"],
+    tools: [
+      "Laravel",
+      "Tailwind CSS",
+      "Ubuntu Server",
+      "Nginx",
+      "Docker",
+      "Cloudflare Zero Trust",
+      "Python",
+      "Modbus TCP/IP",
+    ],
   },
   {
     company: "PT Reka Inovasi Cerdas",
@@ -239,7 +316,15 @@ export const experience = [
       "Integrated a face recognition library and model on a Lichee Pi 4A mini PC with a Runcam camera for attendance tracking.",
       "Built the companion attendance dashboard with Quasar and Vue.js, backed by Node.js and Express for attendance records and employee management.",
     ],
-    tools: ["Qt Creator / QML", "MAVLink", "Vue.js / Quasar", "Node.js", "Express.js", "Face recognition", "Yocto / Poky"],
+    tools: [
+      "Qt Creator / QML",
+      "MAVLink",
+      "Vue.js / Quasar",
+      "Node.js",
+      "Express.js",
+      "Face recognition",
+      "Yocto / Poky",
+    ],
   },
   {
     company: "AirNav Juanda Surabaya",
