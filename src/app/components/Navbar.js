@@ -49,7 +49,7 @@ function ThemeIcon({ isDark }) {
 
 export default function Navbar() {
   const pathname = usePathname();
-  const [isDark, setIsDark] = useState(false);
+  const [isDark, setIsDark] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef(null);
   const themeTimerRef = useRef(null);

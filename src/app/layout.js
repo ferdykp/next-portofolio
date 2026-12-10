@@ -137,13 +137,13 @@ export default function RootLayout({ children }) {
     (function() {
       try {
         var saved = localStorage.getItem("portfolio-theme-v5");
-        document.documentElement.classList.toggle("dark", saved === "dark");
+        document.documentElement.classList.toggle("dark", saved !== "light");
       } catch (e) {}
     })();
   `;
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
       <body
         className={`${spaceGrotesk.variable} ${inter.variable} ${plexMono.variable} antialiased`}
         suppressHydrationWarning
