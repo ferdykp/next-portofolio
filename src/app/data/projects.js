@@ -93,23 +93,8 @@ export const projects = [
     alt: "Expense and reimbursement system screenshot",
   },
   {
-    slug: "extreme-project",
-    number: "06",
-    name: "Extreme Project",
-    title: "Extreme Project | Premium Coil & Cotton Landing Page",
-    category: "Web design and development",
-    group: "Software & web",
-    description:
-      "A Next.js landing experience with a custom visual system, responsive product grids, SEO, and refined interaction.",
-    role: "Front-End Developer",
-    stack: ["Next.js", "Tailwind CSS", "JavaScript", "SEO", "Semantic HTML"],
-    images: [1, 2, 3, 4, 5, 6].map((number) => `/assets/portofolio/extreme/${number}.png`),
-    alt: "Extreme Project landing page screenshot",
-    legacy: true,
-  },
-  {
     slug: "home-server",
-    number: "07",
+    number: "06",
     name: "Home Server Infrastructure",
     title: "Home Server | Monitoring & Automation",
     category: "Infrastructure",
@@ -123,7 +108,7 @@ export const projects = [
   },
   {
     slug: "smart-street-light",
-    number: "08",
+    number: "07",
     name: "Smart Street Light",
     title: "Smart Public Street Light | IoT",
     category: "Connected systems",
@@ -137,7 +122,7 @@ export const projects = [
   },
   {
     slug: "motorcycle-security",
-    number: "09",
+    number: "08",
     name: "Motorcycle Security & GPS",
     title: "Motorcycle Security & GPS Tracking | IoT",
     category: "Connected systems",
@@ -151,7 +136,7 @@ export const projects = [
   },
   {
     slug: "smart-dairy",
-    number: "10",
+    number: "09",
     name: "Smart Dairy Monitoring",
     title: "Smart Dairy Delivery | Cold-Chain Monitoring",
     category: "IoT logistics",
@@ -165,7 +150,7 @@ export const projects = [
   },
   {
     slug: "river-victim-detection",
-    number: "11",
+    number: "10",
     name: "River Victim Detection Research",
     title: "Hybrid HOG-SVM | River Victim Detection Research",
     category: "Computer vision research",
@@ -179,7 +164,7 @@ export const projects = [
   },
   {
     slug: "basarnas-rescue-platform",
-    number: "12",
+    number: "11",
     name: "BASARNAS Rescue Platform",
     title: "Drone-Based River Victim Search | BASARNAS",
     category: "Search and rescue",
@@ -193,7 +178,7 @@ export const projects = [
   },
   {
     slug: "lab-presence-detection",
-    number: "13",
+    number: "12",
     name: "Lab Presence Detection",
     title: "IoT-Based Laboratory Presence Detection",
     category: "Embedded systems",
@@ -207,7 +192,7 @@ export const projects = [
   },
   {
     slug: "face-recognition-attendance",
-    number: "14",
+    number: "13",
     name: "Face Recognition Attendance",
     title: "Face Recognition Attendance | Edge Device & Dashboard",
     category: "Attendance system",
