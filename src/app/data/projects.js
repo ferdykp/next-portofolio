@@ -1,3 +1,10 @@
+export const projectGroups = [
+  "Software & web",
+  "Operations & infrastructure",
+  "IoT & embedded",
+  "Computer vision",
+];
+
 export const projects = [
   {
     slug: "ledger",
@@ -5,6 +12,7 @@ export const projects = [
     name: "Ledger",
     title: "Ledger | Personal Finance Platform",
     category: "Personal finance",
+    group: "Software & web",
     description:
       "A personal finance platform for tracking income, expenses, transfers, and wallet balances, with PWA access, dashboards, and WhatsApp transaction capture.",
     role: "Full-Stack Software Engineer",
@@ -25,6 +33,7 @@ export const projects = [
     name: "Warehouse & Spare Parts",
     title: "Warehouse & Spare Parts | Nuctech",
     category: "Warehouse operations",
+    group: "Operations & infrastructure",
     description: "A multi-branch warehouse and spare part management system for operational teams.",
     role: "Software Engineer, Full-Stack / DevOps",
     scope: "Built for multi-branch operations and deployed across 9 cities in Indonesia.",
@@ -40,6 +49,7 @@ export const projects = [
     name: "GrowPOS",
     title: "GrowPOS | Multi-Tenant Point of Sale",
     category: "Point of sale",
+    group: "Software & web",
     description:
       "A multi-tenant POS product with checkout, QRIS payments, shift audits, business reports, wallet workflows, and AI-assisted insights.",
     role: "Full-Stack SaaS Web Engineer",
@@ -60,6 +70,7 @@ export const projects = [
     name: "Veterinary Publishing Platform",
     title: "Veterinary Publishing Platform | Headless CMS",
     category: "Publishing",
+    group: "Software & web",
     description:
       "A Laravel CMS and Next.js publishing website for clinical articles, media, professional content, and public-facing editorial pages.",
     role: "Full-Stack Web Developer",
@@ -73,6 +84,7 @@ export const projects = [
     name: "Expense & Reimbursement",
     title: "Expense & Reimbursement Claim System",
     category: "Internal operations",
+    group: "Operations & infrastructure",
     description:
       "An internal expense platform with multi-level approvals, digital signatures, document processing, and PDF and Excel reporting.",
     role: "Full-Stack Web Engineer",
@@ -86,6 +98,7 @@ export const projects = [
     name: "Extreme Project",
     title: "Extreme Project | Premium Coil & Cotton Landing Page",
     category: "Web design and development",
+    group: "Software & web",
     description:
       "A Next.js landing experience with a custom visual system, responsive product grids, SEO, and refined interaction.",
     role: "Front-End Developer",
@@ -100,6 +113,7 @@ export const projects = [
     name: "Home Server Infrastructure",
     title: "Home Server | Monitoring & Automation",
     category: "Infrastructure",
+    group: "Operations & infrastructure",
     description:
       "A Linux home server with Python monitoring, PM2 process management, system telemetry, and Telegram alerts.",
     role: "DevOps & Automation",
@@ -113,6 +127,7 @@ export const projects = [
     name: "Smart Street Light",
     title: "Smart Public Street Light | IoT",
     category: "Connected systems",
+    group: "IoT & embedded",
     description:
       "An IoT street-light system using Arduino, LoRa, power monitoring, and a centralized web dashboard.",
     role: "IoT & Web Developer",
@@ -126,6 +141,7 @@ export const projects = [
     name: "Motorcycle Security & GPS",
     title: "Motorcycle Security & GPS Tracking | IoT",
     category: "Connected systems",
+    group: "IoT & embedded",
     description:
       "A connected motorcycle security system with motion sensing, Android remote control, and live GPS tracking.",
     role: "IoT & Mobile Developer",
@@ -139,6 +155,7 @@ export const projects = [
     name: "Smart Dairy Monitoring",
     title: "Smart Dairy Delivery | Cold-Chain Monitoring",
     category: "IoT logistics",
+    group: "IoT & embedded",
     description:
       "A cold-chain monitoring concept for milk distribution with connected sensors, GPS tracking, and web-based operational visibility.",
     role: "IoT Logistics Solution",
@@ -152,6 +169,7 @@ export const projects = [
     name: "River Victim Detection Research",
     title: "Hybrid HOG-SVM | River Victim Detection Research",
     category: "Computer vision research",
+    group: "Computer vision",
     description:
       "Computer-vision research for UAV-based river victim detection using HOG features, Linear SVM, and non-maximum suppression.",
     role: "AI & Computer Vision Researcher",
@@ -165,6 +183,7 @@ export const projects = [
     name: "BASARNAS Rescue Platform",
     title: "Drone-Based River Victim Search | BASARNAS",
     category: "Search and rescue",
+    group: "Computer vision",
     description:
       "A rescue monitoring platform combining drone imagery, YOLOv5 detection, EXIF geolocation, maps, and a Flask back end.",
     role: "Full-Stack Web & AI Integrator",
@@ -178,6 +197,7 @@ export const projects = [
     name: "Lab Presence Detection",
     title: "IoT-Based Laboratory Presence Detection",
     category: "Embedded systems",
+    group: "IoT & embedded",
     description:
       "A laboratory monitoring system using ESP32-CAM, PIR sensing, image transmission, and a web activity dashboard.",
     role: "IoT & Embedded System Engineer",
@@ -191,6 +211,7 @@ export const projects = [
     name: "Face Recognition Attendance",
     title: "Face Recognition Attendance | Edge Device & Dashboard",
     category: "Attendance system",
+    group: "IoT & embedded",
     description:
       "An attendance system combining face recognition on a Lichee Pi 4A with a web dashboard for attendance records and employee management.",
     role: "Software Engineer",

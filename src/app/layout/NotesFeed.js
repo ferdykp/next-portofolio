@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const visibleCount = 4;
 
@@ -19,8 +19,23 @@ function formatDate(date) {
 
 export default function NotesFeed({ notes, unavailable }) {
   const [showAll, setShowAll] = useState(false);
-  const [expandedId, setExpandedId] = useState(null);
+  const [selectedNote, setSelectedNote] = useState(null);
+  const dialogRef = useRef(null);
   const visibleNotes = showAll ? notes : notes.slice(0, visibleCount);
+
+  useEffect(() => {
+    if (!selectedNote || !dialogRef.current) return undefined;
+
+    const dialog = dialogRef.current;
+    const previousOverflow = document.body.style.overflow;
+    dialog.showModal();
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      if (dialog.open) dialog.close();
+    };
+  }, [selectedNote]);
 
   return (
     <section className="notes-section section-shell motion-section" id="notes" aria-labelledby="notes-title">
@@ -39,8 +54,6 @@ export default function NotesFeed({ notes, unavailable }) {
         <>
           <div className="notes-list">
             {visibleNotes.map((note) => {
-              const isOpen = expandedId === note.id;
-              const contentId = `note-content-${note.id}`;
               const summary = note.content.length > 190
                 ? `${note.content.slice(0, 190).trimEnd()}…`
                 : note.content;
@@ -53,15 +66,11 @@ export default function NotesFeed({ notes, unavailable }) {
                   <button
                     className="note-toggle"
                     type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={contentId}
-                    onClick={() => setExpandedId(isOpen ? null : note.id)}
+                    aria-haspopup="dialog"
+                    onClick={() => setSelectedNote(note)}
                   >
-                    {isOpen ? "Close note" : "Read note"}
+                    Read note
                   </button>
-                  <div className="note-content" id={contentId} hidden={!isOpen}>
-                    {note.content || "This note has no body text."}
-                  </div>
                 </article>
               );
             })}
@@ -78,6 +87,28 @@ export default function NotesFeed({ notes, unavailable }) {
           )}
         </>
       )}
+        <dialog
+          className="note-dialog"
+          ref={dialogRef}
+          aria-labelledby="note-dialog-title"
+          onClose={() => setSelectedNote(null)}
+        >
+          {selectedNote && (
+            <>
+              <div className="note-dialog-topline">
+                <span>Field notes</span>
+                <button className="note-dialog-close" type="button" onClick={() => dialogRef.current?.close()}>
+                  Close
+                </button>
+              </div>
+              <time className="note-dialog-date" dateTime={selectedNote.date || undefined}>
+                {formatDate(selectedNote.date)}
+              </time>
+              <h3 id="note-dialog-title">{selectedNote.title}</h3>
+              <p className="note-dialog-body">{selectedNote.content || "This note has no body text."}</p>
+            </>
+          )}
+        </dialog>
       </div>
     </section>
   );

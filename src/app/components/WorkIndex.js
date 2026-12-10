@@ -3,15 +3,37 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { projects } from "../data/projects";
+import { projectGroups, projects } from "../data/projects";
 
 export default function WorkIndex() {
+  const [activeGroup, setActiveGroup] = useState("All projects");
   const [expandedSlug, setExpandedSlug] = useState(null);
+  const visibleProjects = activeGroup === "All projects"
+    ? projects
+    : projects.filter((project) => project.group === activeGroup);
 
   return (
     <div className="work-index-layout">
-      <nav className="work-list" aria-label="All projects">
-        {projects.map((project) => {
+      <div className="work-filters" role="group" aria-label="Filter projects by category">
+        {["All projects", ...projectGroups].map((group) => (
+          <button
+            className={`work-filter${activeGroup === group ? " is-active" : ""}`}
+            type="button"
+            key={group}
+            aria-pressed={activeGroup === group}
+            onClick={() => {
+              setActiveGroup(group);
+              setExpandedSlug(null);
+            }}
+          >
+            <span>{group}</span>
+            <span className="work-filter-count">{group === "All projects" ? projects.length : projects.filter((project) => project.group === group).length}</span>
+          </button>
+        ))}
+      </div>
+      <p className="work-filter-status" role="status">{visibleProjects.length} projects shown</p>
+      <nav className="work-list" aria-label="Projects">
+        {visibleProjects.map((project) => {
           const isExpanded = expandedSlug === project.slug;
           const previewId = `work-preview-${project.slug}`;
 
