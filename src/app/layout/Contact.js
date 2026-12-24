@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import RollText from "../components/RollText";
+import Words from "../components/Words";
 
 function ContactIcon({ kind }) {
   const paths = {
@@ -41,14 +42,14 @@ export default function Contact() {
   };
 
   return (
-    <section className="contact-section section-shell motion-section" id="contact" aria-labelledby="contact-title">
-      <div className="section-rail section-rail--light">
-        <p className="section-number">05</p>
-        <p className="rail-label">Contact</p>
-      </div>
+    <section className="section contact" id="contact" aria-labelledby="contact-title">
+      <p className="eyebrow" data-reveal>Contact</p>
+      <h2 className="contact-title" id="contact-title" data-reveal-words>
+        <Words>Have something worth building?</Words>
+      </h2>
       <div className="contact-content">
-        <div className="contact-intro">
-          <h2 id="contact-title">A problem<br />worth solving<span>.</span></h2>
+        <div className="contact-intro" data-reveal>
+          <p className="contact-lede">Tell me what it needs to do and who will use it. I&apos;ll tell you honestly how I&apos;d build it.</p>
           <a className="contact-email" href="mailto:kpferdy@gmail.com">
             <RollText>kpferdy@gmail.com</RollText>
             <span className="contact-email-arrow" aria-hidden="true">↗</span>
@@ -58,7 +59,7 @@ export default function Contact() {
             <a href="https://github.com/ferdykp" target="_blank" rel="noreferrer"><ContactIcon kind="github" />GitHub</a>
           </div>
         </div>
-        <form className="contact-form" onSubmit={handleSubmit}>
+        <form className="contact-form" onSubmit={handleSubmit} data-reveal>
           <div className="contact-field">
             <label htmlFor="contact-name">Name</label>
             <input id="contact-name" name="name" type="text" autoComplete="name" placeholder="Your name" required />
@@ -69,7 +70,7 @@ export default function Contact() {
           </div>
           <div className="contact-field">
             <label htmlFor="contact-message">Message</label>
-            <textarea id="contact-message" name="message" rows="4" placeholder="A little context helps" required />
+            <textarea id="contact-message" name="message" rows="4" placeholder="What it does, who uses it, and when you need it" required />
           </div>
           {status !== "idle" && (
             <p className="contact-status" data-state={status} role="status" aria-live="polite">
@@ -78,8 +79,8 @@ export default function Contact() {
               {status === "error" && "Message could not be sent. Please try again or email me directly."}
             </p>
           )}
-          <button className="contact-submit" type="submit" disabled={status === "sending"}>
-            <RollText>{status === "sending" ? "Sending…" : "Send a note"}</RollText>
+          <button className="pill pill--solid contact-submit" type="submit" disabled={status === "sending"}>
+            <RollText>{status === "sending" ? "Sending…" : "Send message"}</RollText>
           </button>
         </form>
       </div>

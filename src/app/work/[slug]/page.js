@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProject, projects } from "../../data/projects";
 import { PageMotion } from "../../components/MotionDirector";
+import Words from "../../components/Words";
 
 const siteUrl = "https://fdevsite.cloud";
 
@@ -30,10 +31,9 @@ export async function generateMetadata({ params }) {
 
 function ProjectCover({ project }) {
   return (
-    <div className="case-project-cover" role="img" aria-label={`Cover for ${project.name}`}>
+    <div className="project-cover" role="img" aria-label={`Cover for ${project.name}`}>
       <span>{project.category}</span>
       <strong>{project.name}</strong>
-      <span>{project.role}</span>
     </div>
   );
 }
@@ -47,70 +47,64 @@ export default async function ProjectPage({ params }) {
   const nextProject = projects[(index + 1) % projects.length];
 
   return (
-    <div className="site-frame case-frame">
-      <main className="case-main" id="main">
-        <div className="case-topline">
-          <Link href="/#work">← Back to work</Link>
-          <span>{project.number} / {String(projects.length).padStart(2, "0")}</span>
-        </div>
+    <div className="site-frame">
+      <main className="case" id="main">
+        <Link className="case-back" href="/#work"><span aria-hidden="true">←</span> All work</Link>
 
-        <header className="case-heading">
-          <p className="case-category">{project.category}{project.organization ? ` / ${project.organization}` : ""}</p>
-          <h1>{project.name}</h1>
-          <p className="case-deck">{project.description}</p>
+        <header className="case-head">
+          <p className="eyebrow" data-reveal>{project.category}{project.organization ? `, ${project.organization}` : ""}</p>
+          <h1 className="case-title" data-reveal-words><Words>{project.name}</Words></h1>
+          <p className="case-deck" data-reveal>{project.description}</p>
         </header>
 
-        <div className="case-lead-media reveal-media">
-          {project.images.length ? (
-            <Image src={project.images[0]} alt={project.alt} fill priority sizes="100vw" />
-          ) : (
-            <ProjectCover project={project} />
+        <dl className="case-meta" data-reveal>
+          <div>
+            <dt>Role</dt>
+            <dd>{project.role}</dd>
+          </div>
+          {project.scope && (
+            <div>
+              <dt>Scope</dt>
+              <dd>{project.scope}</dd>
+            </div>
           )}
+          <div>
+            <dt>Built with</dt>
+            <dd>{project.stack.join(", ")}</dd>
+          </div>
+          {project.repository && (
+            <div>
+              <dt>Source</dt>
+              <dd><a href={project.repository} target="_blank" rel="noreferrer">View on GitHub ↗</a></dd>
+            </div>
+          )}
+        </dl>
+
+        <div className="case-lead" data-reveal-media>
+          <div className="case-lead-inner" data-parallax>
+            {project.images.length ? (
+              <Image src={project.images[0]} alt={project.alt} fill priority sizes="100vw" />
+            ) : (
+              <ProjectCover project={project} />
+            )}
+          </div>
         </div>
-
-        <section className="case-facts" aria-label="Project details">
-          <div>
-            <h2>Role</h2>
-            <p>{project.role}</p>
-          </div>
-          <div>
-            <h2>Overview</h2>
-            <p>{project.scope || project.description}</p>
-          </div>
-          <div>
-            <h2>Tools</h2>
-            <ul className="case-stack">
-              {project.stack.map((tool) => <li key={tool}>{tool}</li>)}
-            </ul>
-          </div>
-        </section>
-
-        {project.repository && (
-          <p className="case-repository">
-            <a href={project.repository} target="_blank" rel="noreferrer">
-              View source on GitHub <span aria-hidden="true">↗</span>
-            </a>
-          </p>
-        )}
 
         {project.images.length > 1 && (
           <section className="case-gallery" aria-label={`${project.name} screenshots`}>
             {project.images.slice(1).map((image, imageIndex) => (
-              <figure className={`case-shot case-shot-${imageIndex % 3} reveal-media`} key={image}>
-                <Image src={image} alt={`${project.alt}, view ${imageIndex + 2}`} fill sizes="(max-width: 760px) 100vw, 70vw" />
+              <figure className="case-shot" key={image} data-reveal-media>
+                <Image src={image} alt={`${project.alt}, view ${imageIndex + 2}`} fill sizes="(max-width: 760px) 100vw, 50vw" />
               </figure>
             ))}
           </section>
         )}
 
-        <nav className="case-next" aria-label="Project navigation">
-          <span>Next project</span>
-          <Link href={`/work/${nextProject.slug}`}>
-            <small>{nextProject.number} / {nextProject.category}</small>
-            <strong>{nextProject.name}</strong>
-            <span aria-hidden="true">↗</span>
-          </Link>
-        </nav>
+        <Link className="case-next" href={`/work/${nextProject.slug}`}>
+          <span className="eyebrow">Next project</span>
+          <strong>{nextProject.name}</strong>
+          <span className="case-next-arrow" aria-hidden="true">→</span>
+        </Link>
       </main>
       <PageMotion />
     </div>

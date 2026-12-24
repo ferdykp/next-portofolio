@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import SectionHead from "../components/SectionHead";
 import { lockScroll } from "../components/smoothScroll";
 
 const visibleCount = 4;
@@ -38,13 +39,9 @@ export default function NotesFeed({ notes, unavailable }) {
   }, [selectedNote]);
 
   return (
-    <section className="notes-section section-shell motion-section" id="notes" aria-labelledby="notes-title">
-      <div className="section-rail">
-        <p className="section-number">04</p>
-        <p className="rail-label">Notes</p>
-      </div>
+    <section className="section" id="notes" aria-labelledby="notes-title">
+      <SectionHead eyebrow="Writing" id="notes-title" title="Notes from the build." aside="Short write-ups on what I learn while shipping. Mostly in Bahasa Indonesia." />
       <div className="notes-content">
-        <h2 id="notes-title">Field notes.</h2>
 
       {unavailable ? (
         <p className="notes-state">Notes are temporarily unavailable.</p>
@@ -59,17 +56,20 @@ export default function NotesFeed({ notes, unavailable }) {
                 : note.content;
 
               return (
-                <article className="note-row" key={note.id}>
-                  <h3>{note.title}</h3>
+                <article className="note-row" key={note.id} data-reveal>
                   <time dateTime={note.date || undefined}>{formatDate(note.date)}</time>
-                  <p className="note-summary">{summary}</p>
+                  <div className="note-main">
+                    <h3>{note.title}</h3>
+                    <p className="note-summary">{summary}</p>
+                  </div>
                   <button
-                    className="note-toggle"
+                    className="note-open"
                     type="button"
                     aria-haspopup="dialog"
                     onClick={() => setSelectedNote(note)}
                   >
-                    Read note <span aria-hidden="true">→</span>
+                    <span className="visually-hidden">Read note: {note.title}</span>
+                    <span aria-hidden="true">→</span>
                   </button>
                 </article>
               );
@@ -78,7 +78,7 @@ export default function NotesFeed({ notes, unavailable }) {
 
           {notes.length > visibleCount && (
             <button
-              className="note-toggle notes-more"
+              className="pill notes-more"
               type="button"
               onClick={() => setShowAll((value) => !value)}
             >
@@ -97,7 +97,7 @@ export default function NotesFeed({ notes, unavailable }) {
           {selectedNote && (
             <>
               <div className="note-dialog-topline">
-                <span>Field notes</span>
+                <span>Writing</span>
                 <button className="note-dialog-close" type="button" onClick={() => dialogRef.current?.close()}>
                   Close
                 </button>

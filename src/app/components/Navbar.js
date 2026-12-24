@@ -10,18 +10,8 @@ const links = [
   { label: "Work", id: "work" },
   { label: "About", id: "about" },
   { label: "Experience", id: "experience" },
-  { label: "Notes", id: "notes" },
-  { label: "Contact", id: "contact" },
+  { label: "Writing", id: "notes" },
 ];
-
-function BrandMark() {
-  return (
-    <svg className="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M5 3.5h14v4H9v4.25h8v4H9v8.75H5V3.5Z" fill="currentColor" />
-      <path d="M18 18.5h4v4h-4z" fill="var(--accent)" />
-    </svg>
-  );
-}
 
 function ThemeIcon({ isDark }) {
   return (
@@ -63,30 +53,23 @@ export default function Navbar() {
     setIsDark(document.documentElement.classList.contains("dark"));
   }, []);
 
+  // Active link is read on scroll rather than with an IntersectionObserver: the home sections
+  // stream in behind loading.js after this layout component mounts, so they may not exist yet.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      if (!isHome) return;
+      const probe = window.innerHeight * 0.45;
+      const current = links.find(({ id }) => {
+        const rect = document.getElementById(id)?.getBoundingClientRect();
+        return rect && rect.top <= probe && rect.bottom > probe;
+      });
+      setActiveId(current?.id ?? null);
+    };
     onScroll();
+    if (!isHome) setActiveId(null);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    if (!isHome) {
-      setActiveId(null);
-      return undefined;
-    }
-
-    const sections = links.map((link) => document.getElementById(link.id)).filter(Boolean);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActiveId(entry.target.id);
-        });
-      },
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
   }, [isHome]);
 
   useEffect(() => {
@@ -118,7 +101,7 @@ export default function Navbar() {
       setIsDark(nextIsDark);
 
       try {
-        localStorage.setItem("portfolio-theme-v5", nextIsDark ? "dark" : "light");
+        localStorage.setItem("portfolio-theme-v7", nextIsDark ? "dark" : "light");
       } catch {}
     };
     const bounds = event.currentTarget.getBoundingClientRect();
@@ -168,8 +151,7 @@ export default function Navbar() {
       <header className={`site-header${scrolled ? " is-scrolled" : ""}${menuOpen ? " is-menu-open" : ""}`}>
         <div className="nav-inner">
           <Link className="brand-link" href={sectionHref("home")} aria-label="Ferdy, home">
-            <span className="brand-wordmark">FERDY</span>
-            <BrandMark />
+            <span className="brand-wordmark">Ferdy Kurnia</span>
           </Link>
 
           <nav className="desktop-nav" aria-label="Main navigation">
@@ -186,6 +168,7 @@ export default function Navbar() {
           </nav>
 
           <div className="nav-actions">
+            <a className="pill pill--solid nav-cta" href={sectionHref("contact")}><RollText>Let&apos;s talk</RollText></a>
             <button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={themeLabel} title={themeLabel}>
               <ThemeIcon isDark={isDark} />
             </button>
@@ -206,7 +189,7 @@ export default function Navbar() {
 
       <div className={`mobile-menu${menuOpen ? " is-open" : ""}`} id="mobile-navigation" aria-hidden={!menuOpen} inert={!menuOpen}>
         <nav aria-label="Mobile navigation">
-          {links.map((link, index) => (
+          {[...links, { label: "Contact", id: "contact" }].map((link, index) => (
             <a
               className="mobile-link"
               href={sectionHref(link.id)}
@@ -215,7 +198,7 @@ export default function Navbar() {
               onClick={() => setMenuOpen(false)}
             >
               <span>{link.label}</span>
-              <span className="mobile-link-index" aria-hidden="true">0{index + 1}</span>
+              <span className="mobile-link-arrow" aria-hidden="true">→</span>
             </a>
           ))}
         </nav>

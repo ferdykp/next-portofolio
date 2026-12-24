@@ -1,18 +1,16 @@
+import SectionHead from "../components/SectionHead";
 import WorkIndex from "../components/WorkIndex";
 
 export default function Portofolio() {
   return (
-    <section className="work-section section-shell motion-section" id="work" aria-labelledby="work-title">
-      <div className="section-rail">
-        <p className="section-number">01</p>
-        <p className="rail-label">Selected work</p>
-      </div>
-      <div className="work-content">
-        <div className="work-heading">
-          <h2 id="work-title">Made for use.</h2>
-        </div>
-        <WorkIndex />
-      </div>
+    <section className="section" id="work" aria-labelledby="work-title">
+      <SectionHead
+        eyebrow="Selected work"
+        id="work-title"
+        title="Built for people who use it every day."
+        aside="Products, internal systems and connected devices. Some for paying customers, some for teams on the floor, a few for research."
+      />
+      <WorkIndex />
     </section>
   );
 }

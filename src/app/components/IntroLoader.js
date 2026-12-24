@@ -42,12 +42,12 @@ export default function IntroLoader() {
     <div className="intro" ref={ref} aria-hidden="true">
       <div className="intro-center">
         <p className="intro-word">
-          {"FERDY".split("").map((letter, index) => (
+          {"Ferdy".split("").map((letter, index) => (
             <span key={index} style={{ "--i": index }}>{letter}</span>
           ))}
           <i className="intro-dot" />
         </p>
-        <p className="intro-caption">Software engineer · Portfolio</p>
+        <p className="intro-caption">Software engineer, Jakarta</p>
       </div>
       <span className="intro-bar"><i /></span>
     </div>

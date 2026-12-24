@@ -5,36 +5,10 @@ import Footer from "./components/Footer";
 import IntroLoader from "./components/IntroLoader";
 import "./globals.css";
 
-const spaceGrotesk = localFont({
-  src: "./fonts/space-grotesk-latin-wght-normal.woff2",
-  variable: "--font-space-grotesk",
-  weight: "300 700",
-  display: "swap",
-});
-
-const inter = localFont({
-  src: "./fonts/inter-latin-wght-normal.woff2",
-  variable: "--font-inter",
-  weight: "100 900",
-  display: "swap",
-});
-
-const plexMono = localFont({
-  src: [
-    {
-      path: "./fonts/ibm-plex-mono-latin-400-normal.woff2",
-      weight: "400",
-    },
-    {
-      path: "./fonts/ibm-plex-mono-latin-500-normal.woff2",
-      weight: "500",
-    },
-    {
-      path: "./fonts/ibm-plex-mono-latin-600-normal.woff2",
-      weight: "600",
-    },
-  ],
-  variable: "--font-plex-mono",
+const jakarta = localFont({
+  src: "./fonts/plus-jakarta-sans-latin-wght-normal.woff2",
+  variable: "--font-jakarta",
+  weight: "200 800",
   display: "swap",
 });
 
@@ -134,14 +108,20 @@ export default function RootLayout({ children }) {
     ],
   };
 
-  // Runs before first paint: applies the saved theme and decides whether the intro plays.
+  // Runs before first paint: applies the saved theme, pre-hides reveal text (motion-pending), and decides whether the intro plays.
   // The timeout is a failsafe so the page never stays locked if hydration fails.
   const themeInitScript = `
     (function() {
       var root = document.documentElement;
       try {
-        var saved = localStorage.getItem("portfolio-theme-v5");
+        var saved = localStorage.getItem("portfolio-theme-v7");
         root.classList.toggle("dark", saved !== "light");
+      } catch (e) {}
+      try {
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          root.classList.add("motion-pending");
+          setTimeout(function() { root.classList.remove("motion-pending"); }, 4000);
+        }
       } catch (e) {}
       try {
         if (location.pathname === "/" && !sessionStorage.getItem("intro-seen") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -156,7 +136,7 @@ export default function RootLayout({ children }) {
     // Font variables sit on <html> so the :root tokens in globals.css (--font-display etc.) can resolve them.
     <html
       lang="en"
-      className={`dark ${spaceGrotesk.variable} ${inter.variable} ${plexMono.variable}`}
+      className={`dark ${jakarta.variable}`}
       suppressHydrationWarning
     >
       <body className="antialiased" suppressHydrationWarning>

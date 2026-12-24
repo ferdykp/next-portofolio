@@ -1,39 +1,43 @@
 import Image from "next/image";
 import RollText from "../components/RollText";
+import Words from "../components/Words";
 
 export default function HomeSection() {
   return (
-    <section className="hero-section" id="home" aria-labelledby="home-title">
-      <div className="hero-composition">
-        <div className="hero-intro">
-          <p className="hero-name">Ferdy Kurnia Panggabean</p>
-          <p className="hero-role">Software engineer · Jakarta</p>
+    <section className="hero" id="home" aria-labelledby="home-title">
+      <div className="hero-top" data-hero-fade>
+        <p>Software engineer based in Jakarta</p>
+        <p>Building at Nuctech</p>
+      </div>
+
+      <h1 className="hero-title" id="home-title" data-hero-words>
+        <span className="hero-line"><Words>Software that keeps</Words></span>
+        <span className="hero-line hero-line--muted"><Words>the work moving.</Words></span>
+      </h1>
+
+      <div className="hero-bottom">
+        <div className="hero-intro" data-hero-fade>
+          <p>
+            I&apos;m Ferdy. I design and build web products, internal tools and the servers they run on, from a cashier&apos;s screen to a warehouse system used in nine cities.
+          </p>
+          <div className="hero-actions">
+            <a className="pill pill--solid" href="#work"><RollText>See the work</RollText></a>
+            <a className="pill" href="#contact"><RollText>Start a project</RollText></a>
+          </div>
         </div>
-        <h1 className="hero-title" id="home-title">
-          <span>Interfaces</span>
-          <span>are only</span>
-          <span>the start<span className="hero-period">.</span></span>
-        </h1>
-        <figure className="hero-portrait">
-          <Image
-            src="/assets/profile.jpeg"
-            alt="Ferdy Kurnia Panggabean"
-            fill
-            priority
-            fetchPriority="high"
-            sizes="(max-width: 700px) 200vw, (max-width: 1000px) 68vw, 56vw"
-          />
+
+        <figure className="hero-portrait" data-hero-media>
+          <div className="hero-portrait-inner" data-parallax>
+            <Image
+              src="/assets/profile.jpeg"
+              alt="Ferdy Kurnia Panggabean standing on a rocky beach"
+              fill
+              priority
+              fetchPriority="high"
+              sizes="(max-width: 760px) 70vw, 24vw"
+            />
+          </div>
         </figure>
-        <p className="hero-description">I build products, internal tools, and the infrastructure behind them.</p>
-        <div className="hero-actions">
-          <a className="hero-link hero-link--primary" href="#work">
-            <RollText>Selected work</RollText>
-            <span className="hero-link-icon" aria-hidden="true">↓</span>
-          </a>
-          <a className="hero-link" href="#contact">
-            <RollText>Get in touch</RollText>
-          </a>
-        </div>
       </div>
     </section>
   );
