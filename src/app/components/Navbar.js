@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import RollText from "./RollText";
+import { lockScroll } from "./smoothScroll";
 
 const links = [
-  { label: "Home", id: "home" },
   { label: "Work", id: "work" },
   { label: "About", id: "about" },
   { label: "Experience", id: "experience" },
@@ -51,19 +52,47 @@ export default function Navbar() {
   const pathname = usePathname();
   const [isDark, setIsDark] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [activeId, setActiveId] = useState(null);
   const menuButtonRef = useRef(null);
   const themeTimerRef = useRef(null);
-  const homePrefix = pathname === "/" ? "" : "/";
+  const isHome = pathname === "/";
+  const homePrefix = isHome ? "" : "/";
 
   useEffect(() => {
     setIsDark(document.documentElement.classList.contains("dark"));
   }, []);
 
   useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!isHome) {
+      setActiveId(null);
+      return undefined;
+    }
+
+    const sections = links.map((link) => document.getElementById(link.id)).filter(Boolean);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveId(entry.target.id);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [isHome]);
+
+  useEffect(() => {
     if (!menuOpen) return undefined;
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    lockScroll(true);
     const closeOnEscape = (event) => {
       if (event.key === "Escape") {
         setMenuOpen(false);
@@ -73,10 +102,12 @@ export default function Navbar() {
 
     window.addEventListener("keydown", closeOnEscape);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      lockScroll(false);
       window.removeEventListener("keydown", closeOnEscape);
     };
   }, [menuOpen]);
+
+  useEffect(() => () => window.clearTimeout(themeTimerRef.current), []);
 
   const toggleTheme = (event) => {
     const root = document.documentElement;
@@ -130,11 +161,12 @@ export default function Navbar() {
   };
 
   const sectionHref = (id) => `${homePrefix}#${id}`;
+  const themeLabel = `Switch to ${isDark ? "light" : "dark"} theme`;
 
   return (
     <>
-      <header className="site-header">
-        <div className="portfolio-shell nav-inner">
+      <header className={`site-header${scrolled ? " is-scrolled" : ""}${menuOpen ? " is-menu-open" : ""}`}>
+        <div className="nav-inner">
           <Link className="brand-link" href={sectionHref("home")} aria-label="Ferdy, home">
             <span className="brand-wordmark">FERDY</span>
             <BrandMark />
@@ -142,55 +174,50 @@ export default function Navbar() {
 
           <nav className="desktop-nav" aria-label="Main navigation">
             {links.map((link) => (
-              <a className="nav-link" href={sectionHref(link.id)} key={link.id}>
-                {link.label}
+              <a
+                className={`nav-link${activeId === link.id ? " is-active" : ""}`}
+                href={sectionHref(link.id)}
+                key={link.id}
+                aria-current={activeId === link.id ? "true" : undefined}
+              >
+                <RollText>{link.label}</RollText>
               </a>
             ))}
-            <button
-              className="theme-toggle"
-              type="button"
-              onClick={toggleTheme}
-              aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
-            >
-              <ThemeIcon isDark={isDark} />
-              <span>{isDark ? "Light" : "Dark"}</span>
-            </button>
           </nav>
 
-          <button
-            className="mobile-menu-toggle"
-            ref={menuButtonRef}
-            type="button"
-            onClick={() => setMenuOpen((open) => !open)}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-navigation"
-          >
-            {menuOpen ? "Close" : "Menu"}
-          </button>
+          <div className="nav-actions">
+            <button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={themeLabel} title={themeLabel}>
+              <ThemeIcon isDark={isDark} />
+            </button>
+            <button
+              className="mobile-menu-toggle"
+              ref={menuButtonRef}
+              type="button"
+              onClick={() => setMenuOpen((open) => !open)}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-navigation"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+            >
+              <span className="menu-lines" aria-hidden="true"><i /><i /></span>
+            </button>
+          </div>
         </div>
       </header>
 
       <div className={`mobile-menu${menuOpen ? " is-open" : ""}`} id="mobile-navigation" aria-hidden={!menuOpen} inert={!menuOpen}>
         <nav aria-label="Mobile navigation">
-          {links.map((link) => (
+          {links.map((link, index) => (
             <a
-              className="nav-link"
+              className="mobile-link"
               href={sectionHref(link.id)}
               key={link.id}
+              style={{ "--i": index }}
               onClick={() => setMenuOpen(false)}
             >
-              {link.label}
+              <span>{link.label}</span>
+              <span className="mobile-link-index" aria-hidden="true">0{index + 1}</span>
             </a>
           ))}
-          <button
-            className="theme-toggle"
-            type="button"
-            onClick={toggleTheme}
-            aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
-          >
-            <ThemeIcon isDark={isDark} />
-            <span>Switch to {isDark ? "light" : "dark"} theme</span>
-          </button>
         </nav>
       </div>
     </>

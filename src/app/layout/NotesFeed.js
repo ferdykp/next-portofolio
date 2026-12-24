@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { lockScroll } from "../components/smoothScroll";
 
 const visibleCount = 4;
 
@@ -27,12 +28,11 @@ export default function NotesFeed({ notes, unavailable }) {
     if (!selectedNote || !dialogRef.current) return undefined;
 
     const dialog = dialogRef.current;
-    const previousOverflow = document.body.style.overflow;
     dialog.showModal();
-    document.body.style.overflow = "hidden";
+    lockScroll(true);
 
     return () => {
-      document.body.style.overflow = previousOverflow;
+      lockScroll(false);
       if (dialog.open) dialog.close();
     };
   }, [selectedNote]);
@@ -69,7 +69,7 @@ export default function NotesFeed({ notes, unavailable }) {
                     aria-haspopup="dialog"
                     onClick={() => setSelectedNote(note)}
                   >
-                    Read note
+                    Read note <span aria-hidden="true">→</span>
                   </button>
                 </article>
               );
@@ -78,7 +78,7 @@ export default function NotesFeed({ notes, unavailable }) {
 
           {notes.length > visibleCount && (
             <button
-              className="note-toggle"
+              className="note-toggle notes-more"
               type="button"
               onClick={() => setShowAll((value) => !value)}
             >
@@ -90,6 +90,7 @@ export default function NotesFeed({ notes, unavailable }) {
         <dialog
           className="note-dialog"
           ref={dialogRef}
+          data-lenis-prevent
           aria-labelledby="note-dialog-title"
           onClose={() => setSelectedNote(null)}
         >

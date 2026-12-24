@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProject, projects } from "../../data/projects";
+import { PageMotion } from "../../components/MotionDirector";
 
 const siteUrl = "https://fdevsite.cloud";
 
@@ -111,6 +112,7 @@ export default async function ProjectPage({ params }) {
           </Link>
         </nav>
       </main>
+      <PageMotion />
     </div>
   );
 }

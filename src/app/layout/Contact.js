@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import RollText from "../components/RollText";
 
 function ContactIcon({ kind }) {
   const paths = {
-    email: <path d="M2.5 5.5h19v13h-19zM3 6l9 7 9-7" />,
     linkedin: <><path d="M4 9v11M4 5.5v.1M9 20v-6.2a4.3 4.3 0 0 1 8.6 0V20M9 10v10" /><circle cx="4" cy="5.5" r="1" /></>,
     github: <path d="M12 2.5a9.5 9.5 0 0 0-3 18.5v-2.2c-2.1.5-2.6-1-2.6-1-.4-1-.9-1.2-.9-1.2-.8-.5.1-.5.1-.5.9.1 1.4 1 1.4 1 .8 1.4 2.1 1 2.6.8.1-.6.3-1 .6-1.2-1.7-.2-3.5-.9-3.5-4A3.1 3.1 0 0 1 7.5 11c-.1-.2-.4-1.1.1-2.3 0 0 .8-.2 2.5 1a8.6 8.6 0 0 1 4.6 0c1.7-1.2 2.5-1 2.5-1 .5 1.2.2 2.1.1 2.3a3.1 3.1 0 0 1 .8 2.2c0 3.1-1.8 3.8-3.5 4 .3.3.6.8.6 1.5V21A9.5 9.5 0 0 0 12 2.5Z" />,
   };
@@ -49,8 +49,11 @@ export default function Contact() {
       <div className="contact-content">
         <div className="contact-intro">
           <h2 id="contact-title">A problem<br />worth solving<span>.</span></h2>
+          <a className="contact-email" href="mailto:kpferdy@gmail.com">
+            <RollText>kpferdy@gmail.com</RollText>
+            <span className="contact-email-arrow" aria-hidden="true">↗</span>
+          </a>
           <div className="contact-links" aria-label="Other contact options">
-            <a href="mailto:kpferdy@gmail.com"><ContactIcon kind="email" />kpferdy@gmail.com</a>
             <a href="https://www.linkedin.com/in/ferdy-kurnia-panggabean-4146631b8/" target="_blank" rel="noreferrer"><ContactIcon kind="linkedin" />LinkedIn</a>
             <a href="https://github.com/ferdykp" target="_blank" rel="noreferrer"><ContactIcon kind="github" />GitHub</a>
           </div>
@@ -76,7 +79,7 @@ export default function Contact() {
             </p>
           )}
           <button className="contact-submit" type="submit" disabled={status === "sending"}>
-            {status === "sending" ? "Sending" : "Send a note"}
+            <RollText>{status === "sending" ? "Sending…" : "Send a note"}</RollText>
           </button>
         </form>
       </div>

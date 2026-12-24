@@ -12,7 +12,7 @@ Ferdy Kurnia Panggabean is a software engineer working across full-stack product
 
 - **ENERGY 4:** assertive scale and contrast, with quiet copy and no constant decoration.
 - **RHYTHM 5:** shift between a sparse hero, dense project index, open About statement, factual experience list, and dark contact close.
-- **MOTION 3:** a clipped hero entrance, short section-specific ScrollTrigger reveals, masked case-study images, and restrained project-preview changes. Mobile navigation and supported page changes transition briefly. Loading indicators run once. No scroll hijacking or ambient loops.
+- **MOTION 3:** a clipped hero entrance, short section-specific ScrollTrigger reveals, masked case-study images, and restrained project-preview changes. Mobile navigation and supported page changes transition briefly. A short FERDY intro plays on the first home visit of a session, and loading indicators run once. Lenis smooths scrolling without pinning sections. No ambient loops.
 
 ## Visual language
 
@@ -20,7 +20,7 @@ Ferdy Kurnia Panggabean is a software engineer working across full-stack product
 - **Typography:** Space Grotesk gives the title its compressed geometric silhouette. Inter keeps project descriptions and forms readable. IBM Plex Mono labels only dates, project numbers, and technical metadata.
 - **Composition:** the hero places a staggered headline across a twelve-column field with a real portrait offset into its right edge. Work becomes a full-width image index. About combines one editorial statement with the existing education detail. Experience remains a compact list. Notes stay available from the live notes endpoint. Contact ends in a typographic panel with a working form.
 - **Project media:** use existing screenshots in their original proportions. Nuctech has no project screenshot in the supplied assets, so its detail page uses a typography-only cover. No mock product interfaces are introduced.
-- **Motion:** GSAP and ScrollTrigger bring the hero, work rows, experience, notes, contact, and case-study images into view in short sequences. `prefers-reduced-motion` removes scripted reveals and compresses CSS transitions. Native browser scrolling stays in place.
+- **Motion:** GSAP and ScrollTrigger bring the hero, work rows, experience, notes, contact, and case-study images into view in short sequences. `prefers-reduced-motion` removes scripted reveals and compresses CSS transitions. Lenis smooths scrolling and pauses while the intro, mobile menu, or a dialog holds the page; reduced motion keeps native scrolling.
 
 ## Design reasons
 

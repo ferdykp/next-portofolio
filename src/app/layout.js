@@ -2,6 +2,7 @@ import localFont from "next/font/local";
 import MotionDirector from "./components/MotionDirector";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import IntroLoader from "./components/IntroLoader";
 import "./globals.css";
 
 const spaceGrotesk = localFont({
@@ -133,21 +134,32 @@ export default function RootLayout({ children }) {
     ],
   };
 
+  // Runs before first paint: applies the saved theme and decides whether the intro plays.
+  // The timeout is a failsafe so the page never stays locked if hydration fails.
   const themeInitScript = `
     (function() {
+      var root = document.documentElement;
       try {
         var saved = localStorage.getItem("portfolio-theme-v5");
-        document.documentElement.classList.toggle("dark", saved !== "light");
+        root.classList.toggle("dark", saved !== "light");
+      } catch (e) {}
+      try {
+        if (location.pathname === "/" && !sessionStorage.getItem("intro-seen") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          root.classList.add("intro-pending");
+          setTimeout(function() { root.classList.remove("intro-pending"); }, 6000);
+        }
       } catch (e) {}
     })();
   `;
 
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
-      <body
-        className={`${spaceGrotesk.variable} ${inter.variable} ${plexMono.variable} antialiased`}
-        suppressHydrationWarning
-      >
+    // Font variables sit on <html> so the :root tokens in globals.css (--font-display etc.) can resolve them.
+    <html
+      lang="en"
+      className={`dark ${spaceGrotesk.variable} ${inter.variable} ${plexMono.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="antialiased" suppressHydrationWarning>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script
           type="application/ld+json"
@@ -155,6 +167,7 @@ export default function RootLayout({ children }) {
             __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
           }}
         />
+        <IntroLoader />
         <a className="skip-link" href="#main">Skip to content</a>
         <Navbar />
         <MotionDirector />

@@ -36,6 +36,7 @@ export const projects = [
     ],
     alt: "Ledger personal finance dashboard and mobile interface",
     lead: true,
+    featured: true,
   },
   {
     slug: "nuctech-warehouse",
@@ -82,6 +83,7 @@ export const projects = [
     ],
     alt: "GrowPOS point of sale interface",
     lead: true,
+    featured: true,
   },
   {
     slug: "veterinary-publishing",
@@ -105,6 +107,7 @@ export const projects = [
       (number) => `/assets/portofolio/veterinary/${number}.png`,
     ),
     alt: "Veterinary publishing platform screenshot",
+    featured: true,
   },
   {
     slug: "expense-reimbursement",

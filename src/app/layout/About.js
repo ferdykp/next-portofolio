@@ -11,7 +11,20 @@ export default function About() {
           <p className="about-copy">
             I&apos;m a software engineer with a background in Telecommunication Engineering. My work moves between product interfaces, internal tools, connected systems, and the infrastructure behind them.
           </p>
-          <p className="about-education">Politeknik Elektronika Negeri Surabaya<br />Telecommunication Engineering / 2024</p>
+          <dl className="about-facts">
+            <div>
+              <dt>Stack</dt>
+              <dd>Laravel, Vue.js, Next.js, Node.js, Tailwind CSS, MySQL, PostgreSQL</dd>
+            </div>
+            <div>
+              <dt>Infrastructure</dt>
+              <dd>Ubuntu Server, Docker, Nginx, Cloudflare Zero Trust</dd>
+            </div>
+            <div>
+              <dt>Education</dt>
+              <dd>Politeknik Elektronika Negeri Surabaya, Telecommunication Engineering, 2024</dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>

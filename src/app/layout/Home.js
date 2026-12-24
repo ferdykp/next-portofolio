@@ -1,14 +1,14 @@
 import Image from "next/image";
-import Link from "next/link";
+import RollText from "../components/RollText";
 
 export default function HomeSection() {
   return (
     <section className="hero-section" id="home" aria-labelledby="home-title">
-      <div className="hero-masthead">
-        <p>Software engineer / Indonesia</p>
-        <p>Full-stack · systems · infrastructure</p>
-      </div>
       <div className="hero-composition">
+        <div className="hero-intro">
+          <p className="hero-name">Ferdy Kurnia Panggabean</p>
+          <p className="hero-role">Software engineer · Jakarta</p>
+        </div>
         <h1 className="hero-title" id="home-title">
           <span>Interfaces</span>
           <span>are only</span>
@@ -21,13 +21,19 @@ export default function HomeSection() {
             fill
             priority
             fetchPriority="high"
-            sizes="(max-width: 700px) 62vw, (max-width: 1000px) 34vw, 27vw"
+            sizes="(max-width: 700px) 200vw, (max-width: 1000px) 68vw, 56vw"
           />
-          <figcaption>Jakarta / Indonesia</figcaption>
         </figure>
-        <p className="hero-description">I build products, tools, and infrastructure.</p>
-        <Link className="hero-scroll" href="#work"><span>Scroll to work</span><span aria-hidden="true">↓</span></Link>
-        <span className="hero-orange-mark" aria-hidden="true" />
+        <p className="hero-description">I build products, internal tools, and the infrastructure behind them.</p>
+        <div className="hero-actions">
+          <a className="hero-link hero-link--primary" href="#work">
+            <RollText>Selected work</RollText>
+            <span className="hero-link-icon" aria-hidden="true">↓</span>
+          </a>
+          <a className="hero-link" href="#contact">
+            <RollText>Get in touch</RollText>
+          </a>
+        </div>
       </div>
     </section>
   );
