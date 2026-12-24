@@ -51,8 +51,10 @@ export const projects = [
     scope:
       "Built for multi-branch operations and deployed across 9 cities in Indonesia.",
     stack: ["Laravel", "Tailwind CSS", "JavaScript"],
-    images: [],
-    alt: "",
+    images: [1, 2, 3, 4, 5].map(
+      (number) => `/assets/portofolio/warehouse/${number}.png`,
+    ),
+    alt: "Warehouse and spare parts management system screenshot",
     organization: "Nuctech Company Limited",
     lead: true,
   },
@@ -277,6 +279,29 @@ export const projects = [
     images: [],
     alt: "",
     repository: "https://github.com/ferdykp/absence-project",
+  },
+  {
+    slug: "menuju",
+    number: "14",
+    name: "MENUJU",
+    title: "MENUJU | Wedding Planning Platform",
+    category: "Wedding planning",
+    group: "Software & web",
+    description:
+      "A wedding-planning workspace for couples, covering shared checklists, milestones, events and agendas, guest lists with RSVP, digital invitations, budgets, payments, and joint savings.",
+    role: "Full-Stack Software Engineer",
+    stack: [
+      "Laravel 13",
+      "Vue 3",
+      "Vue Router",
+      "Tailwind CSS 4",
+      "Vite",
+      "MySQL",
+    ],
+    images: [1, 2, 3, 4, 5].map(
+      (number) => `/assets/portofolio/menuju/${number}.png`,
+    ),
+    alt: "MENUJU wedding planning workspace screenshot",
   },
 ];
 
